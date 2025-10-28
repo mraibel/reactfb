@@ -8,15 +8,15 @@ export function Usuario() {
     const [nuevoUsuario, setNuevoUsuario] = useState("");
 
     useEffect(() => {
-        const usuarioRef = collection(db, "usuarios")
-        const unsuscribe = onSnapshot(usuarioRef, (snapshot) => {
+        const usuariosRef = collection(db, "usuarios")
+        const unsubscribe = onSnapshot(usuariosRef, (snapshot) => {
             const lista = snapshot.docs.map((doc) => ({
                 id: doc.id,
                 ...doc.data(),
             }));
             setUsuarios(lista);
         })
-        return () => unsuscribe();
+        return () => unsubscribe();
     }, []);
 
     const agregarUsuario = async () => {
@@ -46,9 +46,9 @@ export function Usuario() {
                 </div>
 
                 <ul className='list-group mt-2'>
-                    {usuarios.map((usuario, index) => {
+                    {usuarios.map((usuario) => (
                         <li key={usuario.id}>{usuario.nombre}</li>
-                    })}
+                    ))}
                 </ul>
             </div>
         </div>
